@@ -1,0 +1,30 @@
+个人工作台 · 独立部署一键启动说明
+========================================
+
+1. 准备
+   - 安装 Python 3（勾选 Add Python to PATH）。
+   - 把整个 workbench-package 文件夹解压/复制到任意目录（建议路径不含中文和空格）。
+
+2. 启动（任选一种）
+  A. 双击启动：在本目录新建快捷方式，目标填（把示例路径换成实际路径）：
+     python "C:\path\to\workbench-package\start_workbench.py"
+     起始位置填 workbench-package 文件夹；双击后会自动起服务并打开浏览器。
+     快捷方式目标不支持 %~dp0，不要照搬旧写法。
+   B. 命令行：在本目录打开终端，执行：
+      python start_workbench.py
+
+3. 换端口（如需避开 8765）
+   Windows CMD:  set WORKBENCH_PORT=8799 && python start_workbench.py
+   PowerShell:   $env:WORKBENCH_PORT=8799; python start_workbench.py
+   然后浏览器访问 http://127.0.0.1:8799/
+
+4. 停止服务
+   关闭运行 server.py 的 Python 进程即可；服务只绑定 127.0.0.1，不会暴露到局域网。
+
+5. 用各自的 WorkBuddy 干活
+   - 页面里点「⚡立即执行」会写 wake_status.json=pending_session_wake。
+   - 让自己的 WorkBuddy 会话读取《接手协议卡片.md》，按协议领取并执行任务；完整步骤见《同事接入指南.md》。
+   - 每个同事解压在自己电脑，各自读写自己目录里的 state.json，数据天然隔离。
+
+6. 改了 template.html 后必须重建页面：
+   python build_dashboard.py
